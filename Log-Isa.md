@@ -2,10 +2,10 @@
 The Log Isa is an attemp to make the logging more simple, with a pre basic configuration and a function to clean logs
 
 # How to use (all functions of the isa log)
-To use, primally, install the most recently stable version of python [Python 3.15.2](https://www.python.org/downloads/release/python-3152/) because of the use of the `lazy import`. After this, install this library and logging and put the isalog in folder LIB of the python, that is in '
+To use, primally, install the most recently stable version of python [Python 3.15.2](https://www.python.org/downloads/release/python-3152/) because of the use of the `lazy import`. After this, install this library and logging and put the isalog in folder LIB of the python, that is in 'C:\%USER%\graci\AppData\Local\Programs\Python\Python315\Lib'
 
 ## 1. Necessary imports:
-Necessits the import of logging and this import:
+Necessits the import of `logging` and this import:
 
 ```python
 import logging # Necessary import, logging   
