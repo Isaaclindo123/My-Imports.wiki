@@ -44,7 +44,7 @@ import logging                  # Necessary librarys
 import logisa
 file = "C:\Archive\Directory\mylog.log"
 
-isalimp(file) # Function that clean all text of the log
+logisa.isalimp(file) # Function that clean all text of the log
 
 ```
 
