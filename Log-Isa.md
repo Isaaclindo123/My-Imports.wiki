@@ -49,7 +49,7 @@ isalimp(file) # Function that clean all text of the log
 ```
 
 # And is that!!!!!!!!
-Now, try to use the log isa first time in your code :)
+Now, try to use the logisa first time in your code :)
 
 
 
