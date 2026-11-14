@@ -490,7 +490,7 @@ fn main() {
 """
 
 rust(code)
-
+```
 ## 19. PHP
 This function makes you can run PHP CLI commands in python!!! (Integration in HTML)
 
