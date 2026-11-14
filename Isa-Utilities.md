@@ -7,7 +7,7 @@ To install, just run this command in terminal (with pip):
 pip install isau
 ```
 # What is the Isau?
-Isau is a module that you can program in almost any languages and in this wiki, I will explain how to use the functions
+Isau is a module that you can program in almost any languages and, in this wiki, I will explain how to use the functions
 
 # Functions
 That is the functions:
@@ -72,6 +72,7 @@ Requisits: A SQL, you can create [here](https://www.microsoft.com/en-us/download
 
 That is an example:
 ```python
+# example
 from isau import sqlconnectencrypted
 
 DRIVER = "ODBC Driver 18 for SQL Server" # The driver of your SQL (You don't need to put the {}, the function already put the {})
@@ -92,6 +93,7 @@ Requisits: A SQL, you can create [here](https://www.microsoft.com/en/download/de
 
 That is an example:
 ```python
+# example
 from isau import sqlconnectunencrypted
 
 DRIVER = "ODBC Driver 18 for SQL Server" # The driver of your SQL (You don't need to put the {}, the function already put the {})
@@ -111,6 +113,7 @@ Requisits: A SQL, you can create [here](https://www.microsoft.com/en/download/de
 
 That is an example:
 ```python
+# example
 from isau import sqlquery
 
 query = "SELECT name, file_type, cached_file_size, creation_time FROM dbo.MyFileTable" # A query example that select some infos of a filetable
@@ -131,6 +134,7 @@ Requisits:
 
 That is an example:
 ```python
+# example
 from isau import cmd
 
 code = "echo Hello in batch!!!!!!!!!!"
@@ -150,6 +154,7 @@ Requisits: Windows x64 or X86
 
 That is an example:
 ```python
+# example
 from isau import vbs
 
 code = """
@@ -171,6 +176,7 @@ Requisits: MSYS2, you can download [here, direct install](https://github.com/msy
 
 That is an example:
 ```python
+# example
 from isau import c
 
 code = """
@@ -201,6 +207,7 @@ Requists: MSYS2, you can download [here, direct install](https://github.com/msys
 
 That is an example:
 ```python
+# example
 from isau import cpp
 
 code """
@@ -232,6 +239,7 @@ Requisits: Dotnet, you can download [here](https://dotnet.microsoft.com/en/downl
 
 That is an example:
 ```python
+# example
 from isau import cs
 
 code = 'Console.WriteLine("Hello, in python + C#!!!")'
@@ -251,6 +259,7 @@ Requisits: Node.js, you can download [here](https://nodejs.org/en/download) (in 
 
 That is an example:
 ```python
+# example
 from isau import nodejs
 
 code = """
@@ -274,6 +283,7 @@ That is an example:
 
 createproject.py
 ```python
+# example
 # To name the project
 from isau import react
 
@@ -306,6 +316,7 @@ Requisits:
 
 That is an example (With HTML function):
 ```python
+# example
 from isau import css, html
 
 codecss = """
@@ -383,6 +394,7 @@ Requisits: Function Requisits: Not mandatory, `css`, `php`
 
 That is an example:
 ```python
+# example
 from isau import html
 
 code = """
@@ -422,6 +434,7 @@ Requisits: Npx in Node.js, you can download [here](https://nodejs.org/en/downloa
 
 That is an example:
 ```python
+# example
 from isau import ts
 
 code = """
@@ -445,6 +458,7 @@ Requisits: Ruby compiler, you can download [here](https://www.ruby-lang.org/en/d
 
 That is an example:
 ```python
+# example
 from isau import ruby
 
 code = """
@@ -466,6 +480,7 @@ Requisits: Rustc, you can download [here](https://rust-lang.org/learn/get-starte
 
 That is an example:
 ```python
+# example
 from isau import rust
 
 code = """
@@ -485,6 +500,7 @@ Requisits: PHP CLI, you can download [here](https://www.php.net/downloads.php)
 
 That is an example:
 ```python
+# example
 from isau import php
 
 code = """
@@ -509,6 +525,7 @@ Requisits: Lua compiler, you can download [here](https://lua.org/download.html)
 
 That is an example:
 ```python
+# example
 from isau import lua
 
 code = """
@@ -530,6 +547,7 @@ Requisits: Rscript, you can download [here](https://cran.r-project.org/mirrors.h
 
 That is an example:
 ```python
+# example
 from isau import r
 
 code = """
@@ -551,6 +569,7 @@ Requisits: Go compiler, you can download [here](https://go.dev/dl/)
 
 That is an example:
 ```python
+# example
 from isau import go
 
 code = """
@@ -584,6 +603,7 @@ Requisits: Nim compiler, you can install [here](https://nim-lang.org/install.htm
 
 That is an example:
 ```python
+# example
 from isau import nim
 
 code = """
@@ -605,6 +625,7 @@ Requisits: Java JDK, you can download [here ADOPTIUM](https://adoptium.net/en/te
 
 That is an example:
 ```python
+# example
 from isau import java
 
 code = """
@@ -633,6 +654,7 @@ Requisits: MSYS2, you can download [here, direct install](https://github.com/msy
 
 That is an example:
 ```python
+# example
 from isau import asm
 
 code = """
@@ -718,7 +740,7 @@ Credits to all creators of the languages used in code!!!
 If you want more languages or saw a issue, open a issue, I will fix all!!!
 
 # Fact
-A module that user can program in almost all languages is launched before GTA VI
+A module that user can program in almost all languages was launched before GTA VI
 
 # End
 Thanks to all that will use the module!!!! Made by: IsaacLindo123 GitHub
