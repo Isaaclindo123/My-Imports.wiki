@@ -491,6 +491,12 @@ fn main() {
 
 rust(code)
 ```
+RUST CODE:
+```rust
+fn main() {
+    println!("Hello, in Rust + Python");
+}
+```
 ## 19. PHP
 This function makes you can run PHP CLI commands in python!!! (Integration in HTML)
 
