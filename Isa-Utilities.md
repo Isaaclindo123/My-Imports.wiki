@@ -145,7 +145,52 @@ CMD CODE:
 ```cmd
 echo Hello in batch!!!!!!!!!!
 ```
-## 8. VBS (Visual Basic Script)
+**Warn:** Some commands (like cls) don't run and (cls) print a gliched charcher in screen
+
+## 8. Batch (Multiple command lines) [Added in 2.0]
+This function makes you can run multiple commands lines commands in python!!!
+
+Use: `batch(command)`
+
+Requisits: Windows x64 or X86
+
+That is an example:
+```python
+# example
+from isau import batch
+
+code = """
+@echo off
+title Python Program in Isau 2.0
+rem to use blue color and white text
+color 17
+
+echo Hellooo
+cd C:\Users\%USERPROFILE%\OneDrive\Desktop
+rem To create or add a info in a archive (like "a" in python), just one arrow ">" overwrites the archive (like "w" in python)
+echo Hello in my log >> hello.log
+pause
+"""
+
+batch(code)
+```
+BATCH CODE:
+```batch
+@echo off
+title Python Program in Isau 2.0
+rem to use blue color and white text
+color 17
+
+echo Hellooo
+cd C:\Users\%USERPROFILE%\OneDrive\Desktop
+rem To create or add a info in a archive (like "a" in python), just one arrow ">" overwrites the archive (like "w" in python)
+echo Hello in my log >> hello.log
+pause
+```
+
+**Warn:** Some commands (like cls) don't run and print a gliched charcher in screen
+
+## 9. VBS (Visual Basic Script)
 This function makes you can run vbs commands in python!!! (Just in Windows)
 
 Use: `vbs(vbscommand)`
@@ -167,7 +212,7 @@ VBS CODE:
 ```vbs
 MsgBox "Running vbs in python!!!", vbInfo, "Information" ' To run a MsgBox
 ```
-## 9. C
+## 10. C
 This function makes you can run C commands in python!!!
 
 Use: `c(ccode)`
@@ -198,7 +243,7 @@ int main() {
     return 0;
 }
 ```
-## 10. C++ (cpp)
+## 11. C++ (cpp)
 This function makes you can run C++ commands in python!!!
 
 Use: `cpp(cppcode)`
@@ -230,7 +275,7 @@ int main() {
     return 0;
 }
 ```
-## 11. C# (cs)
+## 12. C# (cs)
 This function makes you can run C# commands in python!!!
 
 Use `cs(cscode)`
@@ -250,7 +295,43 @@ C# CODE:
 ```cs
 Console.WriteLine("Hello, in python + C#")
 ```
-## 12. JavaScript (Node.js)
+## 13. JavaScript (Windows Script Host) [Added in 2.0.0]
+This function makes you can run JavaScript (Windows Script Host (WSH)) in python!!!
+
+Use: `jswsh(jscode, use_wscript=True)`
+
+Requisits: Windows x64 or X86
+
+That is an example:
+```python
+# example
+from isau import jswsh
+
+code = """
+// You make comments with two bars
+// And to make variables, use "var"
+var shell = WScript.CreateObject("WScript.Shell")
+
+// And you create popups like this:
+// Use: shell.Popup("Text", Time, "Title", Icon number)
+shell.Popup("Hello!!", 10, "Python says:", 48)
+"""
+
+jswsh(code)
+```
+WSH JS CODE:
+```javascript
+// You make comments with two bars
+// And to make variables, use "var"
+var shell = WScript.CreateObject("WScript.Shell")
+
+// And you create popups like this:
+// Use: shell.Popup("Text", Time, "Title", Icon number)
+shell.Popup("Hello!!", 10, "Python says:", 48)
+```
+
+
+## 13.1. JavaScript (Node.js)
 This function makes you can run Node.js commands in python!!!
 
 Use: `nodejs(javascriptcode)`
@@ -272,7 +353,7 @@ NODE.JS CODE:
 ```js
 console.log("Hello, in Python + JS");
 ```
-## 13. React
+## 14. React
 This function makes you can create React projects in python!!! (Unfortunately, you can't program in this language in this function, you just can create the folder of the project in python folder)
 
 Use: `react(appname)`
@@ -307,7 +388,366 @@ function App() {
 
 export default App;
 ```
-## 14. CSS (Cascading Style Sheets)
+## 15. Hta [Addedd in 2.0]
+This function makes you can run hta (Window in Internet Explorer 1-6 (depends if your system is newer or older)) in python!!!
+
+Use: `hta(htacode)`
+
+Requisits: Windows x64 or X86
+
+That is an advanced example:
+```python
+# example
+from isau import hta
+
+code = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure HTA Example - Restricted Kiosk Mode</title>
+
+    <HTA:APPLICATION 
+        ID="SecureHTAApp"
+        APPLICATIONNAME="SecureHTAExample"
+        BORDER="none"
+        BORDERSTYLE="normal"
+        CAPTION="yes"
+        SYSMENU="no"
+        MAXIMIZEBUTTON="no"
+        MINIMIZEBUTTON="no"
+        SHOWINTASKBAR="yes"
+        SINGLEINSTANCE="yes"
+        WINDOWSTATE="maximize"
+        SELECTION="no"
+        CONTEXTMENU="no"
+    />
+
+    <style>
+        * {
+            user-select: none;
+            -ms-user-select: none;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: #313244;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 500px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #f38ba8;
+            color: #11111b;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #eba0ac;
+        }
+    </style>
+
+    <script language="VBScript">
+        Option Explicit
+        Dim CanClose
+        ' SHA-256 hash for the default password "CENSURED" (avoids plain-text credentials in source code)
+        Const ADMIN_PASSWORD_HASH = "70a363afa7edc39fca17f107bf7ac2ac5147276ad2c0fb1e59e49131c8d6f8b8"
+
+        CanClose = False
+
+        Sub Window_OnLoad()
+            EnforceFullscreen
+            ' Continuous watchdog loop to retain focus and fullscreen dimensions
+            window.setInterval "WatchdogLoop", 250
+        End Sub
+
+        Sub EnforceFullscreen()
+            On Error Resume Next
+            window.moveTo 0, 0
+            window.resizeTo screen.availWidth, screen.availHeight
+        End Sub
+
+        Sub WatchdogLoop()
+            If Not CanClose Then
+                window.focus()
+                EnforceFullscreen
+            End If
+        End Sub
+
+        ' Intercept standard window close attempts
+        Sub Window_OnBeforeUnload()
+            If Not CanClose Then
+                window.event.returnValue = "Action blocked by application security policy."
+            End If
+        End Sub
+
+        ' Relaunch the HTA immediately if terminated without authorization
+        Sub Window_OnUnload()
+            If Not CanClose Then
+                Dim objShell, htaPath
+                Set objShell = CreateObject("WScript.Shell")
+                htaPath = Replace(document.location.pathname, "/", "\")
+                If Left(htaPath, 1) = "\" Then htaPath = Mid(htaPath, 2)
+                objShell.Run "mshta.exe """ & htaPath & """", 1, False
+            End If
+        End Sub
+
+        ' Compute SHA-256 hash using native Windows .NET COM classes
+        Function ComputeSHA256(plainText)
+            Dim enc, bytes, sha256, hashBytes, i, hexStr
+            Set enc = CreateObject("System.Text.UTF8Encoding")
+            Set sha256 = CreateObject("System.Security.Cryptography.SHA256Managed")
+            
+            bytes = enc.GetBytes_4(plainText)
+            hashBytes = sha256.ComputeHash_2((bytes))
+            
+            hexStr = ""
+            For i = 1 To LenB(hashBytes)
+                hexStr = hexStr & Right("0" & LCase(Hex(AscB(MidB(hashBytes, i, 1)))), 2)
+            Next
+            ComputeSHA256 = hexStr
+        End Function
+
+        ' Validate password hash before allowing the window to close
+        Sub RequestExit()
+            Dim inputPassword
+            inputPassword = InputBox("Enter the administrator password to exit:", "Authentication Required")
+            
+            If inputPassword = "" Then Exit Sub
+            
+            If ComputeSHA256(inputPassword) = ADMIN_PASSWORD_HASH Then
+                CanClose = True
+                window.close()
+            Else
+                MsgBox "Incorrect password. Termination denied.", 16, "Access Denied"
+            End If
+        End Sub
+    </script>
+
+    <script language="JavaScript">
+        // Block common keyboard shortcuts (Alt+F4, F5, F11, F12, Ctrl+W, Ctrl+U, etc.)
+        document.onkeydown = function(e) {
+            e = e || window.event;
+            var key = e.keyCode || e.which;
+
+            // Alt + F4 (115), F5 (116), F11 (122), or F12 (123)
+            if ((e.altKey && key === 115) || key === 116 || key === 122 || key === 123) {
+                e.returnValue = false;
+                return false;
+            }
+
+            // Block Ctrl combinations (W, R, U, P, S, N)
+            if (e.ctrlKey && (key === 87 || key === 82 || key === 85 || key === 80 || key === 83 || key === 78)) {
+                e.returnValue = false;
+                return false;
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="card">
+        <h2>Protected Environment (HTA)</h2>
+        <p>This window blocks exit shortcuts, enforces continuous focus, and requires SHA-256 password verification to close.</p>
+        <button onclick="RequestExit()">Exit Application</button>
+    </div>
+</body>
+</html>
+"""
+
+hta(code)
+
+```
+HTA CODE:
+```hta
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure HTA Example - Restricted Kiosk Mode</title>
+
+    <HTA:APPLICATION 
+        ID="SecureHTAApp"
+        APPLICATIONNAME="SecureHTAExample"
+        BORDER="none"
+        BORDERSTYLE="normal"
+        CAPTION="yes"
+        SYSMENU="no"
+        MAXIMIZEBUTTON="no"
+        MINIMIZEBUTTON="no"
+        SHOWINTASKBAR="yes"
+        SINGLEINSTANCE="yes"
+        WINDOWSTATE="maximize"
+        SELECTION="no"
+        CONTEXTMENU="no"
+    />
+
+    <style>
+        * {
+            user-select: none;
+            -ms-user-select: none;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e2e;
+            color: #cdd6f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: #313244;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            max-width: 500px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 14px;
+            background-color: #f38ba8;
+            color: #11111b;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #eba0ac;
+        }
+    </style>
+
+    <script language="VBScript">
+        Option Explicit
+        Dim CanClose
+        ' SHA-256 hash for the default password "CENSURED" (avoids plain-text credentials in source code)
+        Const ADMIN_PASSWORD_HASH = "70a363afa7edc39fca17f107bf7ac2ac5147276ad2c0fb1e59e49131c8d6f8b8"
+
+        CanClose = False
+
+        Sub Window_OnLoad()
+            EnforceFullscreen
+            ' Continuous watchdog loop to retain focus and fullscreen dimensions
+            window.setInterval "WatchdogLoop", 250
+        End Sub
+
+        Sub EnforceFullscreen()
+            On Error Resume Next
+            window.moveTo 0, 0
+            window.resizeTo screen.availWidth, screen.availHeight
+        End Sub
+
+        Sub WatchdogLoop()
+            If Not CanClose Then
+                window.focus()
+                EnforceFullscreen
+            End If
+        End Sub
+
+        ' Intercept standard window close attempts
+        Sub Window_OnBeforeUnload()
+            If Not CanClose Then
+                window.event.returnValue = "Action blocked by application security policy."
+            End If
+        End Sub
+
+        ' Relaunch the HTA immediately if terminated without authorization
+        Sub Window_OnUnload()
+            If Not CanClose Then
+                Dim objShell, htaPath
+                Set objShell = CreateObject("WScript.Shell")
+                htaPath = Replace(document.location.pathname, "/", "\")
+                If Left(htaPath, 1) = "\" Then htaPath = Mid(htaPath, 2)
+                objShell.Run "mshta.exe """ & htaPath & """", 1, False
+            End If
+        End Sub
+
+        ' Compute SHA-256 hash using native Windows .NET COM classes
+        Function ComputeSHA256(plainText)
+            Dim enc, bytes, sha256, hashBytes, i, hexStr
+            Set enc = CreateObject("System.Text.UTF8Encoding")
+            Set sha256 = CreateObject("System.Security.Cryptography.SHA256Managed")
+            
+            bytes = enc.GetBytes_4(plainText)
+            hashBytes = sha256.ComputeHash_2((bytes))
+            
+            hexStr = ""
+            For i = 1 To LenB(hashBytes)
+                hexStr = hexStr & Right("0" & LCase(Hex(AscB(MidB(hashBytes, i, 1)))), 2)
+            Next
+            ComputeSHA256 = hexStr
+        End Function
+
+        ' Validate password hash before allowing the window to close
+        Sub RequestExit()
+            Dim inputPassword
+            inputPassword = InputBox("Enter the administrator password to exit:", "Authentication Required")
+            
+            If inputPassword = "" Then Exit Sub
+            
+            If ComputeSHA256(inputPassword) = ADMIN_PASSWORD_HASH Then
+                CanClose = True
+                window.close()
+            Else
+                MsgBox "Incorrect password. Termination denied.", 16, "Access Denied"
+            End If
+        End Sub
+    </script>
+
+    <script language="JavaScript">
+        // Block common keyboard shortcuts (Alt+F4, F5, F11, F12, Ctrl+W, Ctrl+U, etc.)
+        document.onkeydown = function(e) {
+            e = e || window.event;
+            var key = e.keyCode || e.which;
+
+            // Alt + F4 (115), F5 (116), F11 (122), or F12 (123)
+            if ((e.altKey && key === 115) || key === 116 || key === 122 || key === 123) {
+                e.returnValue = false;
+                return false;
+            }
+
+            // Block Ctrl combinations (W, R, U, P, S, N)
+            if (e.ctrlKey && (key === 87 || key === 82 || key === 85 || key === 80 || key === 83 || key === 78)) {
+                e.returnValue = false;
+                return false;
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="card">
+        <h2>Protected Environment (HTA)</h2>
+        <p>This window blocks exit shortcuts, enforces continuous focus, and requires SHA-256 password verification to close.</p>
+        <button onclick="RequestExit()">Exit Application</button>
+    </div>
+</body>
+</html>
+```
+**OBS: DON'T RUN THIS EXAMPLE CODE DON'T KNOWING THE PASSWORT (that is `isaupassadmin1013209`), IF YOU DON'T KONOW, RUN A SIMPLE CHARCHERS IN THE HTA THAT YOU ALREADY CAN PROGRAM IN THIS LANGUAGE (like this `Helllooooooo`) AND IF YOUR COMPUTER IS DAMAGED BY THE CODE, I DON'T TAKE ANY RESPONSABILITY FOR ANYTHING!!!!.**
+
+## 15.1. CSS (Cascading Style Sheets)
 This function makes you can run CSS commands in python!!! (Integrate in HTML Code)
 
 Use: `css(csscode)`
@@ -385,7 +825,7 @@ HTML CODE:
 </body>
 </html>
 ```
-## 15. Html
+## 16. Html
 This function makes you can run HTML commands in python!!!
 
 Use `html(htmlcode, stylesheet)
@@ -425,7 +865,7 @@ HTML CODE:
 </body>
 </html>
 ```
-## 16. Type Script (ts)
+## 17. Type Script (ts)
 This function makes you can run Type Script (ts) commands in python!!!
 
 Use: `ts(tscode)`
@@ -449,7 +889,7 @@ TYPE SCRIPT CODE:
 let mensagem: string = 'Hello In Ts + Python';
 console.log(mensagem);
 ```
-## 17. Ruby
+## 18. Ruby
 This function makes you can run Ruby commands in python!!!
 
 Use: `ruby(rubycode)`
@@ -471,7 +911,7 @@ RUBY CODE:
 ```ruby
 puts "Hello!!! In Python + Ruby"
 ```
-## 18. Rust
+## 19. Rust
 This function makes you can run Rust commands in python!!!
 
 Use `rust(rustcode)`
@@ -497,7 +937,7 @@ fn main() {
     println!("Hello, in Rust + Python");
 }
 ```
-## 19. PHP
+## 20. PHP
 This function makes you can run PHP CLI commands in python!!! (Integration in HTML)
 
 Use: `php(phpcode)`
@@ -522,7 +962,7 @@ PHP CODE:
 echo "Olá, Mundo!";
 ?>
 ```
-## 20. Lua (Raw)
+## 21. Lua (Raw)
 This function makes you can run Lua (Raw) commands in python!!!
 
 Use: `lua(luacode)`
@@ -544,7 +984,7 @@ LUA CODE:
 ```lua
 print("Hello, in Lua + Python!!!!")
 ```
-## 21. R
+## 22. R
 This function makes you can run R commands in python!!!
 
 Use: `r(rcode)`
@@ -566,7 +1006,7 @@ R CODE:
 ```r
 print("Hello!!! In R + Python!!!")
 ```
-## 22. Go
+## 23. Go
 This function makes you can run Go commands in python!!!
 
 Use: `go(gocode)`
@@ -600,7 +1040,7 @@ func main() {
     fmt.Println("Olá, Mundo!")
 }
 ```
-## 23. Nim
+## 24. Nim
 This function makes you can run Nim commands in python!!!
 
 Use: `nim(nimcode)`
@@ -622,7 +1062,7 @@ NIM CODE:
 ```nim
 echo "Hello!!! In Nim + Python!!!"
 ```
-## 24. Java
+## 25. Java
 This function makes you can run Java commands in python!!!
 
 Use: `java(javacode)`
@@ -651,7 +1091,7 @@ public class Main {
     }
 }
 ```
-## 25. Assembly
+## 26. Assembly
 This function makes you can run Assembly commands in python!!! (NASM + MSIS2 + GCC)
 
 Use: `asm(asmcode)`
